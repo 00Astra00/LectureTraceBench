@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explore LectureTraceBench, a bilingual benchmark for finding and using evidence in long lecture videos.">
+<title>LectureTraceBench · A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="benchmark.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#examples">Skip to examples</a>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#overview"><img src="mark.svg" alt="" width="36" height="36">LectureTraceBench</a>
+  <nav id="navigation" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#examples">Examples</a><a href="#dataset">Dataset</a><a href="#leaderboard">Leaderboard</a><a href="#analysis">Analysis</a></nav>
+  <button class="cite" data-open="cite"><i data-icon="Quote"></i>Cite</button>
+  <button class="mobile square" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i data-icon="Menu"></i></button>
+ </div>
+</header>
+<main id="overview">
+ <section class="hero" aria-labelledby="project">
+  <div class="traces" aria-hidden="true"></div>
+  <div class="wrap">
+   <h1 id="project">LectureTraceBench</h1>
+   <p>A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos</p>
+   <div class="actions">
+    <a class="btn primary" href="LectureTraceBench.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i>Paper</a>
+    <a class="btn" href="https://github.com/00Astra00/LectureTraceBench#dataset"><i data-icon="Database"></i>Dataset</a>
+    <a class="btn" href="https://github.com/00Astra00/LectureTraceBench#code"><i data-icon="Code2"></i>Code</a>
+    <a class="btn" href="#leaderboard"><i data-icon="Trophy"></i>Leaderboard</a>
+   </div>
+  </div>
+ </section>
+ <div class="wrap">
+  <dl class="metrics" aria-label="Benchmark at a glance">
+   <div><dt><i data-icon="PanelsTopLeft"></i>Lectures</dt><dd>600</dd></div>
+   <div><dt><i data-icon="MessagesSquare"></i>Questions</dt><dd>6,531</dd></div>
+   <div><dt><i data-icon="GraduationCap"></i>Test courses</dt><dd>40</dd></div>
+   <div><dt><i data-icon="LibraryBig"></i>Disciplines</dt><dd>18</dd></div>
+   <div><dt><i data-icon="Languages"></i>Languages</dt><dd>2</dd></div>
+  </dl>
+  <section id="examples" aria-labelledby="examplesTitle">
+   <div class="titlebar">
+    <h2 id="examplesTitle">Explore examples</h2>
+    <div class="pager"><span id="position" aria-live="polite"></span><button class="square" aria-label="Previous example" id="prev"><i data-icon="ChevronLeft"></i></button><button class="square" aria-label="Next example" id="next"><i data-icon="ChevronRight"></i></button></div>
+   </div>
+   <div class="explorer">
+    <div class="media">
+     <div class="screen">
+      <img id="frame" alt="">
+      <div class="overlay"><span id="course"></span><button class="expand" id="enlarge" aria-label="Enlarge current frame"><i data-icon="Maximize2"></i></button></div>
+      <div class="transport"><button id="play" aria-label="Play sampled frames" title="Play sampled frames"><i data-icon="Play"></i></button><span id="time"></span><span class="frameLabel">Sampled frames</span></div>
+     </div>
+     <div id="film" role="group" aria-label="Lecture frames"></div>
+     <div id="track" role="group" aria-label="Lecture timeline"></div>
+    </div>
+    <div class="qa">
+     <div class="selectors">
+      <label class="select task"><i data-icon="Clock3" id="typeIcon"></i><select id="task" aria-label="Question type"><option value="detail">Detail</option><option value="reasoning">Reasoning</option><option value="cross_segment">Cross-segment</option><option value="timestamp">Timestamp</option></select><i data-icon="ChevronDown"></i></label>
+      <label class="select lang"><i data-icon="Languages"></i><select id="language" aria-label="Question language"><option value="en">English</option><option value="zh">中文</option></select><i data-icon="ChevronDown"></i></label>
+     </div>
+     <div class="prompt">
+      <h3 id="question" aria-live="polite"></h3>
+      <div class="evTitle">Evidence <span id="hint"></span></div>
+      <div id="jumps"></div>
+     </div>
+     <div class="qaFoot"><button class="btn brandBtn" id="reveal" aria-expanded="false" aria-controls="solution"><i data-icon="Eye"></i>Reveal answer</button><button id="compare" class="textBtn" aria-expanded="false" aria-controls="solution">Compare models <i data-icon="ArrowRight"></i></button></div>
+    </div>
+    <div id="solution" hidden></div>
+   </div>
+   <div class="credit"><span id="source"></span><a id="sourceLink" target="_blank" rel="noopener noreferrer">Lecture source <i data-icon="ArrowUpRight"></i></a></div>
+  </section>
+ </div>
+ <section id="dataset" class="block tint">
+  <div class="wrap">
+   <h2>Inside the dataset</h2>
+   <p class="lead">A student can ask about a single line on a board, a step in a proof, a connection across a lecture, or the moment an event begins. Every question links to one or two 30-second passages.</p>
+   <div class="datasetGrid">
+    <div><h3>Course-level splits</h3>
+    <p>Each course belongs to one split. The test set contains 320 recordings from 40 courses, with eight lectures per course.</p>
+    <table class="split"><caption class="sr">Question counts by split and language</caption>
+      <thead><tr><th>Split</th><th>Lectures</th><th>Chinese</th><th>English</th><th>Total QA</th></tr></thead>
+      <tbody><tr><th>Training</th><td>248</td><td>1,629</td><td>1,090</td><td>2,719</td></tr><tr><th>Validation</th><td>32</td><td>241</td><td>80</td><td>321</td></tr><tr><th>Test</th><td>320</td><td>3,002</td><td>489</td><td>3,491</td></tr></tbody>
+      <tfoot><tr><th>Total</th><td>600</td><td>4,872</td><td>1,659</td><td>6,531</td></tr></tfoot>
+    </table>
+    <button class="textBtn" data-open="data">Inspect sample data <i data-icon="ArrowRight"></i></button></div>
+    <div class="statsPane">
+     <div class="row"><h3>Test set</h3><label class="select"><select id="stat" aria-label="Chart breakdown"><option value="task">Question type</option><option value="discipline">Discipline</option><option value="duration">Lecture length</option></select><i data-icon="ChevronDown"></i></label></div>
+     <div id="distribution"></div><div id="statFoot" class="row"></div>
+    </div>
+   </div>
+   <h3 class="construction">How a question enters the benchmark</h3>
+   <ol class="steps">
+    <li><i data-icon="Images"></i><h4>Align the lecture</h4><p>Match frames, timed subtitles and text read from slides or the board on one timeline.</p></li>
+    <li><i data-icon="Split"></i><h4>Select passages</h4><p>Sample a single window or pair two windows with a gap of at least five minutes.</p></li>
+    <li><i data-icon="MessageSquareText"></i><h4>Write and check</h4><p>Qwen3-VL-32B proposes questions. Format, consistency and duplicate checks retain 3,491 of 11,232 test candidates.</p></li>
+    <li><i data-icon="UsersRound"></i><h4>Review independently</h4><p>Two annotators check each item for answerability, supporting evidence and clarity. The reviewed subset retains 2,476 questions and uses 13 corrected event times.</p></li>
+   </ol>
+  </div>
+ </section>
+ <section id="leaderboard" class="block wrap">
+  <div class="titlebar"><h2>Leaderboard</h2><button class="btn compact" id="csv"><i data-icon="Download"></i>Export CSV</button></div>
+  <p class="lead">Accuracy by system and task. Select a grading rule, then sort any column to compare models on the same questions.</p>
+  <div class="filterbar">
+    <div class="segments" aria-label="Evaluation set" role="group"><button data-scope="full" aria-pressed="false">Full test <small>3,491</small></button><button data-scope="reviewed" aria-pressed="true">Reviewed <small>2,476</small></button></div>
+    <label class="select"><i data-icon="ListFilter"></i><select id="group" aria-label="Model category"><option value="">All systems</option><option>Closed-source</option><option>Open-source</option><option>Tools &amp; retrieval</option></select><i data-icon="ChevronDown"></i></label>
+    <label class="select"><select id="grade" aria-label="Grading rule"><option value="0">GPT-6 Astra</option><option value="1">Qwen3-VL-32B</option><option value="2">Claude Sonnet 5.5</option><option value="3">Majority vote</option></select><i data-icon="ChevronDown"></i></label>
+  </div>
+  <div class="board" tabindex="0" role="region" aria-label="Sortable system performance"><table><thead id="thead"></thead><tbody id="body"></tbody></table></div>
+  <div class="row note"><span id="scopeNote" aria-live="polite"></span><button class="textBtn" data-open="rules">Scoring rules<i data-icon="Info"></i></button></div>
+ </section>
+ <section id="analysis" class="block tint">
+  <div class="wrap">
+   <h2>Does the evidence change the answer?</h2>
+   <p class="lead">On the same 240 questions, Trace-SFT answered 42.08% correctly with retrieved passages and 57.92% with passages covering the reviewed evidence. Both inputs used three 30-second windows, 30 frames and up to 512 subtitle tokens.</p>
+   <div class="study">
+    <article><h3>Paired evidence experiment</h3><p>Correct answers out of 80 per task, graded by GPT-6 Astra.</p><div id="pairs"></div><div class="legend"><span>Retrieved passages</span><span>Reviewed passages</span></div><p class="fine">Of the 38 net additional correct answers, 22 came from cross-segment questions. All 38 came from the 175 questions for which retrieval missed at least part of the evidence.</p></article>
+    <article><h3>Human comparison</h3><p>Two people answered each question per condition. GPT-6 Astra graded the text answers.</p><label class="select"><select id="people" aria-label="Human comparison sample"><option value="reviewed">Reviewed · 210 questions</option><option value="all">Original · 300 questions</option><option value="text">Reviewed text · 143 questions</option></select></label><div id="human"></div><p class="fine">H-full allowed ten minutes to search the lecture. H-oracle provided reference frames and subtitles. Each model answered once per question on this same sample.</p></article>
+   </div>
+  </div>
+ </section>
+ <section class="wrap block diagnostics" aria-labelledby="routing-title">
+   <h2 id="routing-title">How Routed-Fusion selects evidence</h2>
+   <p class="lead">Several searches can lead back to the same passage. Routed-Fusion changes its search strategy according to what the answer needs.</p>
+   <ol class="steps">
+    <li><h4>Index the lecture</h4><p>BGE-M3 indexes subtitles and on-screen text in 30-second windows, spaced 15 seconds apart.</p></li>
+    <li><h4>Find one passage</h4><p>For detail and reasoning questions, combine rankings for the question and two rewrites.</p></li>
+    <li><h4>Connect two passages</h4><p>For cross-segment questions, search for each part separately and reserve a window for each.</p></li>
+    <li><h4>Locate an onset</h4><p>For timestamps, inspect frames near a subtitle cue for new terms or changes on the board.</p></li>
+   </ol>
+   <div class="study">
+    <article><h3>Coverage of both passages</h3><p>Of 665 reviewed cross-segment questions, how many had both reference windows fully covered?</p><div id="coverage"></div><p class="fine">With any positive overlap instead of full coverage, the counts rise to 53 and 150 respectively.</p></article>
+    <article><h3>Contribution of each passage</h3><p>In a separate control on 80 questions, we changed which passages Trace-SFT could see.</p><div id="control"></div><p class="fine">On 15 questions, the model answered correctly with both passages and incorrectly with each one alone.</p></article>
+   </div>
+   <p class="fine">A router using only the question matched the supplied search strategy on 227 of 240 items and the frame offsets on 152. On 160 reviewed timestamp questions, the nearest subtitle cue gave 74 correct times and the refined estimate gave 63.</p>
+ </section>
+ <section class="wrap end"><div><h2>Citation &amp; access</h2><p>Find the dataset, code and evaluation files on <a href="https://github.com/00Astra00/LectureTraceBench">GitHub</a>. The citation reflects the current manuscript.</p><div class="linkrow" id="sampleButtons"><button class="btn compact" data-open="data">Download sample</button><button class="btn compact" data-open="code">Scoring example</button></div></div><button class="btn" data-open="cite"><i data-icon="Quote"></i>View BibTeX</button></section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#overview"><img src="mark.svg" alt="" width="28" height="28">LectureTraceBench</a><button class="textBtn" data-open="sources">Sources &amp; licensing</button></div></footer>
+<dialog aria-labelledby="modalTitle"><div class="dialogTop"><h2 id="modalTitle"></h2><button id="close" class="square" aria-label="Close dialog"><i data-icon="X"></i></button></div><div id="modal"></div></dialog>
+<noscript>This interactive site requires JavaScript.</noscript>
+</body></html>
