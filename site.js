@@ -272,23 +272,3 @@ dialog.onkeydown=e=>{if(dialog.classList.contains('wide')&&['ArrowLeft','ArrowRi
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{const b=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-
-;(()=>{
- const scenes=[
- ['Lecture timeline','Index subtitles and board text in overlapping 30-second windows.'],
- ['Cross-segment search','Retrieve each part separately and keep a window for each.'],
- ['Both reference windows covered','Full coverage on 665 reviewed cross-segment questions.',['Window-RAG',25],['Routed-Fusion',61]],
- ['Correct answers with Trace-SFT','Separate 80-question control with the same answering model.',['First only',13],['Second only',13],['Both',32]]]
- const nav=[...document.querySelectorAll('.walkNav button')],play=document.querySelector('#routePlay')
- let i=0,timer
- function draw(n){
- i=n;let [title,desc,...scores]=scenes[i]
- nav.forEach((b,k)=>b.setAttribute('aria-pressed',k===n))
- document.querySelector('#phase').textContent=title
- document.querySelector('#explain').textContent=desc
- document.querySelector('#scene').innerHTML=scores.length?scores.map(([name,num])=>'<div class="scoreLine">'+name+'<span><b style="width:'+num*100/(i===2?665:80)+'%"></b></span>'+num+' / '+(i===2?665:80)+'</div>').join(''):'<div class="timeLine '+(i?'matched':'')+'">'+Array.from({length:24},(_,k)=>'<i style="animation-delay:'+k*.07+'s">'+(i&&k===4?'A':i&&k===18?'B':'')+'</i>').join('')+'</div>'
- }
- function run(on){clearInterval(timer);timer=on?setInterval(()=>draw((i+1)%4),5000):null;play.textContent=on?'Pause':'Play'}
- nav.forEach((b,k)=>b.onclick=()=>{run(false);draw(k)})
- play.onclick=()=>run(!timer);draw(0);run(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-})()
