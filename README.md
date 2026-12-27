@@ -2,7 +2,9 @@
 
 LectureTraceBench: A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos
 
-[Interactive website](https://00astra00.github.io/LectureTraceBench/) · [Paper](LectureTraceBench.pdf) · [Data card](DATA_CARD.md)
+[Interactive website](https://00astra00.github.io/LectureTraceBench/) · [Data card](DATA_CARD.md)
+
+![LectureTraceBench dataset composition](03-composition.png)
 
 ## Dataset
 
@@ -23,6 +25,9 @@ There are 6,531 open-ended questions in Chinese and English from 600 lectures. T
 See [the data card](DATA_CARD.md) for units, study protocols and terms. The 600 lecture recordings are linked via data/lectures.jsonl. No video binaries are bundled.
 
 ## Code
+
+![Routed-Fusion retrieval architecture](routed-fusion.png)
+
 
 Run these commands from the extracted directory with Python 3.10 or later. Scoring uses the standard library and saved outputs.
 

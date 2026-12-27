@@ -29,8 +29,8 @@
    <h1 id="project">LectureTraceBench</h1>
    <p>A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos</p>
    <div class="actions">
-    <a class="btn primary" href="LectureTraceBench.pdf" target="_blank" rel="noopener"><i data-icon="FileText"></i>Paper</a>
-    <a class="btn" href="https://github.com/00Astra00/LectureTraceBench#dataset"><i data-icon="Database"></i>Dataset</a>
+    
+    <a class="btn primary" href="https://github.com/00Astra00/LectureTraceBench#dataset"><i data-icon="Database"></i>Dataset</a>
     <a class="btn" href="https://github.com/00Astra00/LectureTraceBench#code"><i data-icon="Code2"></i>Code</a>
     <a class="btn" href="#leaderboard"><i data-icon="Trophy"></i>Leaderboard</a>
    </div>
@@ -78,7 +78,7 @@
  </div>
  <section id="dataset" class="block tint">
   <div class="wrap">
-   <h2>Inside the dataset</h2>
+   <h2>Inside the dataset</h2><a class="paperFig" href="02-pipeline.png" target="_blank" rel="noopener"><img loading="lazy" src="02-pipeline.png" alt="Lecture collection, question construction and review"></a>
    <p class="lead">A student can ask about a single line on a board, a step in a proof, a connection across a lecture, or the moment an event begins. Every question links to one or two 30-second passages.</p>
    <div class="datasetGrid">
     <div><h3>Course-level splits</h3>
@@ -116,30 +116,21 @@
  </section>
  <section id="analysis" class="block tint">
   <div class="wrap">
-   <h2>Does the evidence change the answer?</h2>
+   <h2>Evidence quality and answer accuracy</h2>
    <p class="lead">On the same 240 questions, Trace-SFT answered 42.08% correctly with retrieved passages and 57.92% with passages covering the reviewed evidence. Both inputs used three 30-second windows, 30 frames and up to 512 subtitle tokens.</p>
    <div class="study">
-    <article><h3>Paired evidence experiment</h3><p>Correct answers out of 80 per task, graded by GPT-6 Astra.</p><div id="pairs"></div><div class="legend"><span>Retrieved passages</span><span>Reviewed passages</span></div><p class="fine">Of the 38 net additional correct answers, 22 came from cross-segment questions. All 38 came from the 175 questions for which retrieval missed at least part of the evidence.</p></article>
-    <article><h3>Human comparison</h3><p>Two people answered each question per condition. GPT-6 Astra graded the text answers.</p><label class="select"><select id="people" aria-label="Human comparison sample"><option value="reviewed">Reviewed · 210 questions</option><option value="all">Original · 300 questions</option><option value="text">Reviewed text · 143 questions</option></select></label><div id="human"></div><p class="fine">H-full allowed ten minutes to search the lecture. H-oracle provided reference frames and subtitles. Each model answered once per question on this same sample.</p></article>
+    <article><h3>Paired evidence experiment</h3><p>Correct answers out of 80 per task, graded by GPT-6 Astra.</p><div id="pairs"></div><div class="legend"><span>Retrieved passages</span><span>Reviewed passages</span></div></article>
+    <article><h3>Human comparison</h3><p>Two people answered each question per condition. GPT-6 Astra graded the text answers.</p><label class="select"><select id="people" aria-label="Human comparison sample"><option value="reviewed">Reviewed · 210 questions</option><option value="all">Original · 300 questions</option><option value="text">Reviewed text · 143 questions</option></select></label><div id="human"></div></article>
    </div>
   </div>
  </section>
  <section class="wrap block diagnostics" aria-labelledby="routing-title">
-   <h2 id="routing-title">How Routed-Fusion selects evidence</h2>
-   <p class="lead">Several searches can lead back to the same passage. Routed-Fusion changes its search strategy according to what the answer needs.</p>
-   <ol class="steps">
-    <li><h4>Index the lecture</h4><p>BGE-M3 indexes subtitles and on-screen text in 30-second windows, spaced 15 seconds apart.</p></li>
-    <li><h4>Find one passage</h4><p>For detail and reasoning questions, combine rankings for the question and two rewrites.</p></li>
-    <li><h4>Connect two passages</h4><p>For cross-segment questions, search for each part separately and reserve a window for each.</p></li>
-    <li><h4>Locate an onset</h4><p>For timestamps, inspect frames near a subtitle cue for new terms or changes on the board.</p></li>
-   </ol>
-   <div class="study">
-    <article><h3>Coverage of both passages</h3><p>Of 665 reviewed cross-segment questions, how many had both reference windows fully covered?</p><div id="coverage"></div><p class="fine">With any positive overlap instead of full coverage, the counts rise to 53 and 150 respectively.</p></article>
-    <article><h3>Contribution of each passage</h3><p>In a separate control on 80 questions, we changed which passages Trace-SFT could see.</p><div id="control"></div><p class="fine">On 15 questions, the model answered correctly with both passages and incorrectly with each one alone.</p></article>
-   </div>
-   <p class="fine">A router using only the question matched the supplied search strategy on 227 of 240 items and the frame offsets on 152. On 160 reviewed timestamp questions, the nearest subtitle cue gave 74 correct times and the refined estimate gave 63.</p>
- </section>
- <section class="wrap end"><div><h2>Citation &amp; access</h2><p>Find the dataset, code and evaluation files on <a href="https://github.com/00Astra00/LectureTraceBench">GitHub</a>. The citation reflects the current manuscript.</p><div class="linkrow" id="sampleButtons"><button class="btn compact" data-open="data">Download sample</button><button class="btn compact" data-open="code">Scoring example</button></div></div><button class="btn" data-open="cite"><i data-icon="Quote"></i>View BibTeX</button></section>
+   <h2 id="routing-title">Routed-Fusion in action</h2>
+<div class="walk"><div class="walkHead"><strong id="phase"></strong><button class="btn compact" id="play">Pause</button></div>
+<div id="scene"></div><p id="explain" aria-live="off"></p>
+<div class="walkNav"><button>01 · Index</button><button>02 · Retrieve</button><button>03 · Coverage</button><button>04 · Answer</button></div></div>
+<details><summary>Full retrieval architecture</summary><a class="paperFig" href="routed-fusion.png" target="_blank" rel="noopener"><img loading="lazy" src="routed-fusion.png" alt="Routed-Fusion search paths and temporal refinement"></a></details></section>
+ <section class="wrap end"><div><h2>Citation &amp; access</h2><p>Find the dataset, code and evaluation files on <a href="https://github.com/00Astra00/LectureTraceBench">GitHub</a>.</p><div class="linkrow" id="sampleButtons"><button class="btn compact" data-open="data">Download sample</button><button class="btn compact" data-open="code">Scoring example</button></div></div><button class="btn" data-open="cite"><i data-icon="Quote"></i>View BibTeX</button></section>
 </main>
 <footer><div class="wrap row"><a class="brand" href="#overview"><img src="mark.svg" alt="" width="28" height="28">LectureTraceBench</a><button class="textBtn" data-open="sources">Sources &amp; licensing</button></div></footer>
 <dialog aria-labelledby="modalTitle"><div class="dialogTop"><h2 id="modalTitle"></h2><button id="close" class="square" aria-label="Close dialog"><i data-icon="X"></i></button></div><div id="modal"></div></dialog>

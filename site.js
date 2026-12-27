@@ -49,7 +49,7 @@ function showFrame(n){
  frameIndex=(n+c.frames.length)%c.frames.length;
  const [time,file]=c.frames[frameIndex];
  const label=c.course+' · '+precise(time);
- $('#frame').src=file;
+ $('#frame').src='frames/'+file;
  $('#frame').alt=label;
  $('#time').textContent=precise(time)+' / '+clock(c.seconds);
  all('#film button').forEach((b,i)=>b.setAttribute('aria-pressed',i===frameIndex));
@@ -91,7 +91,7 @@ function loadExample(n){
  $('#question').textContent=c.question;$('#question').lang=c.lang;
  $('#source').textContent=c.topic+' · '+(c.license.startsWith('CC')?'MIT OpenCourseWare · '+c.license:'Bilibili');
  $('#sourceLink').href=c.source;
- $('#film').innerHTML=c.frames.map(([t,file])=>`<button aria-label="Frame at ${precise(t)}" title="${precise(t)}" class="${c.intervals.some(w=>inside(t,w))?'evidence':''}"><img alt="" src="${file}"></button>`).join('');
+ $('#film').innerHTML=c.frames.map(([t,file])=>`<button aria-label="Frame at ${precise(t)}" title="${precise(t)}" class="${c.intervals.some(w=>inside(t,w))?'evidence':''}"><img alt="" src="frames/${file}"></button>`).join('');
  all('#film button').forEach((b,i)=>b.onclick=()=>jump(i));
  $('#track').innerHTML='<span class="progress"></span>'+c.intervals.map(w=>`<span class="window" style="left:${100*w[0]/c.seconds}%;width:${100*(w[1]-w[0])/c.seconds}%"></span>`).join('')+'<span class="handle"></span>';
  $('#hint').textContent=c.intervals.length===2?'Two passages':'One passage';
@@ -169,7 +169,7 @@ function renderTable(){
   if(!i||row[key]!==rows[i-1][key])rank=i+1;
   return '<tr><td>'+(key<2?i+1:rank)+'</td>'+row.map((v,k)=>`<td class="${k===2?'major':''} ${k>1&&v===best[k]?'best':''}">${k<2?esc(v):v.toFixed(2)+'%'}</td>`).join('')+'</tr>'
  }).join('');
- $('#scopeNote').textContent=scope==='full'?rows.length+' systems · Underlines mark the highest visible accuracy in each column.':''+rows.length+' systems · Same predictions, reviewed references. Underlines mark column leaders.';
+
 }
 all('[data-scope]').forEach(b=>b.onclick=()=>{
  scope=b.dataset.scope;all('[data-scope]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b));
@@ -199,8 +199,8 @@ function renderPeople(){
 }
 $('#people').onchange=renderPeople;
 renderPeople();
-$('#coverage').innerHTML=bar('Window-RAG','25 / 665',100*25/665,'var(--blue)')+bar('Routed-Fusion','61 / 665',100*61/665,'#008d79');
-$('#control').innerHTML=bar('First only','13 / 80',100*13/80,'var(--blue)')+bar('Second only','13 / 80',100*13/80,'var(--blue)')+bar('Both','32 / 80',40,'#008d79');
+
+
 const bib=`@unpublished{lecturetracebench,
   author = {Anonymous},
   title  = {{LectureTraceBench}: A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos},
@@ -272,3 +272,23 @@ dialog.onkeydown=e=>{if(dialog.classList.contains('wide')&&['ArrowLeft','ArrowRi
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{const b=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
+;(()=>{
+ const scenes=[
+ ['Lecture timeline','Index subtitles and board text in overlapping 30-second windows.'],
+ ['Cross-segment search','Retrieve each part separately and keep a window for each.'],
+ ['Both reference windows covered','Full coverage on 665 reviewed cross-segment questions.',['Window-RAG',25],['Routed-Fusion',61]],
+ ['Correct answers with Trace-SFT','Separate 80-question control with the same answering model.',['First only',13],['Second only',13],['Both',32]]]
+ const nav=[...document.querySelectorAll('.walkNav button')],play=document.querySelector('#play')
+ let i=0,timer
+ function draw(n){
+ i=n;let [title,desc,...scores]=scenes[i]
+ nav.forEach((b,k)=>b.setAttribute('aria-pressed',k===n))
+ document.querySelector('#phase').textContent=title
+ document.querySelector('#explain').textContent=desc
+ document.querySelector('#scene').innerHTML=scores.length?scores.map(([name,num])=>'<div class="scoreLine">'+name+'<span><b style="width:'+num*100/(i===2?665:80)+'%"></b></span>'+num+' / '+(i===2?665:80)+'</div>').join(''):'<div class="timeLine '+(i?'matched':'')+'">'+Array.from({length:24},(_,k)=>'<i style="animation-delay:'+k*.07+'s">'+(i&&k===4?'A':i&&k===18?'B':'')+'</i>').join('')+'</div>'
+ }
+ function run(on){clearInterval(timer);timer=on?setInterval(()=>draw((i+1)%4),5000):null;play.textContent=on?'Pause':'Play'}
+ nav.forEach((b,k)=>b.onclick=()=>{run(false);draw(k)})
+ play.onclick=()=>run(!timer);draw(0);run(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+})()
