@@ -44,12 +44,14 @@ let index=0, frameIndex=0, timer, panel='';
 const current=()=>items[index];
 const at=(t,c)=>c.frames.reduce((best,f,i)=>Math.abs(t-f[0])<Math.abs(t-c.frames[best][0])?i:best,0);
 const inside=(t,w)=>t>=w[0]&&t<w[1];
+// Published examples embed JPEGs. Local examples use files under frames/.
+const frameSource = file => file.startsWith('data:image/') ? file : 'frames/' + file;
 function showFrame(n){
  const c=current();
  frameIndex=(n+c.frames.length)%c.frames.length;
  const [time,file]=c.frames[frameIndex];
  const label=c.course+' · '+precise(time);
- $('#frame').src='frames/'+file;
+ $('#frame').src=frameSource(file);
  $('#frame').alt=label;
  $('#time').textContent=precise(time)+' / '+clock(c.seconds);
  all('#film button').forEach((b,i)=>b.setAttribute('aria-pressed',i===frameIndex));
@@ -91,7 +93,7 @@ function loadExample(n){
  $('#question').textContent=c.question;$('#question').lang=c.lang;
  $('#source').textContent=c.topic+' · '+(c.license.startsWith('CC')?'MIT OpenCourseWare · '+c.license:'Bilibili');
  $('#sourceLink').href=c.source;
- $('#film').innerHTML=c.frames.map(([t,file])=>`<button aria-label="Frame at ${precise(t)}" title="${precise(t)}" class="${c.intervals.some(w=>inside(t,w))?'evidence':''}"><img alt="" src="frames/${file}"></button>`).join('');
+ $('#film').innerHTML=c.frames.map(([t,file])=>`<button aria-label="Frame at ${precise(t)}" title="${precise(t)}" class="${c.intervals.some(w=>inside(t,w))?'evidence':''}"><img alt="" src="${frameSource(file)}"></button>`).join('');
  all('#film button').forEach((b,i)=>b.onclick=()=>jump(i));
  $('#track').innerHTML='<span class="progress"></span>'+c.intervals.map(w=>`<span class="window" style="left:${100*w[0]/c.seconds}%;width:${100*(w[1]-w[0])/c.seconds}%"></span>`).join('')+'<span class="handle"></span>';
  $('#hint').textContent=c.intervals.length===2?'Two passages':'One passage';
