@@ -279,7 +279,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  ['Cross-segment search','Retrieve each part separately and keep a window for each.'],
  ['Both reference windows covered','Full coverage on 665 reviewed cross-segment questions.',['Window-RAG',25],['Routed-Fusion',61]],
  ['Correct answers with Trace-SFT','Separate 80-question control with the same answering model.',['First only',13],['Second only',13],['Both',32]]]
- const nav=[...document.querySelectorAll('.walkNav button')],play=document.querySelector('#play')
+ const nav=[...document.querySelectorAll('.walkNav button')],play=document.querySelector('#routePlay')
  let i=0,timer
  function draw(n){
  i=n;let [title,desc,...scores]=scenes[i]
