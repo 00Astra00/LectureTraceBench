@@ -118,9 +118,9 @@
  <section id="analysis" class="block tint">
   <div class="wrap">
    <h2>Evidence quality and answer accuracy</h2>
-   <p class="lead">On the same 240 questions, Trace-SFT answered 42.08% correctly with retrieved passages and 57.92% with passages covering the reviewed evidence. Both inputs used three 30-second windows, 30 frames and up to 512 subtitle tokens.</p>
+   <p class="lead">On the same 240 questions, Trace-SFT answered 42.08% correctly with retrieved passages and 57.92% with passages covering the reviewed evidence. Gemini 3.8 Flash answered 134 of 240 questions correctly with retrieved passages (55.83%) and 171 with supplied evidence (71.25%). Each condition used three 30-second windows, 30 frames and up to 512 subtitle tokens.</p>
    <div class="study">
-    <article><h3>Paired evidence experiment</h3><p>Correct answers out of 80 per task, graded by GPT-6 Astra.</p><div id="pairs"></div><div class="legend"><span>Retrieved passages</span><span>Reviewed passages</span></div></article>
+    <article><h3>Paired evidence experiment</h3><p>Trace-SFT correct answers out of 80 per task, graded by GPT-6 Astra.</p><div id="pairs"></div><div class="legend"><span>Retrieved passages</span><span>Reviewed passages</span></div></article>
     <article><h3>Human comparison</h3><p>Two people answered each question per condition. GPT-6 Astra graded the text answers.</p><label class="select"><select id="people" aria-label="Human comparison sample"><option value="reviewed">Reviewed · 210 questions</option><option value="all">Original · 300 questions</option><option value="text">Reviewed text · 143 questions</option></select></label><div id="human"></div></article>
    </div>
   </div>

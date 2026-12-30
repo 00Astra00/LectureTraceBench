@@ -40,7 +40,7 @@ For the human baselines, two respondents answered each of 300 questions in each 
 
 ## Evaluation
 
-GPT-6 Astra is the primary text grader. Qwen3-VL-32B-Instruct-AWQ and Claude Sonnet 5.5 independently grade the same responses. Majority accepts a response when at least two of the three accept it. Timestamp predictions are correct within 10 seconds of the reference, including the endpoints. Missing predictions count as incorrect. In the paired evidence experiment, Trace-SFT receives three passages selected by Window-RAG or three passages covering the reviewed reference intervals. GPT-6 Astra grades all 480 answers blind to the condition.
+GPT-6 Astra is the primary text grader. Qwen3-VL-32B-Instruct-AWQ and Claude Sonnet 5.5 independently grade the same responses. Majority accepts a response when at least two of the three accept it. Timestamp predictions are correct within 10 seconds of the reference, including the endpoints. Missing predictions count as incorrect. In the paired evidence experiment, Trace-SFT and Gemini 3.8 Flash each receive three passages selected by Window-RAG or three passages covering the reviewed reference intervals. GPT-6 Astra grades all 960 answers blind to the condition.
 
 ## Source terms
 
@@ -59,3 +59,11 @@ The grader calibration table uses 200 responses. The manuscript counts one unres
 - routing.jsonl compares supplied annotations with predictions from question text alone. The classifier uses independent logistic regressions on character n-grams. Sampling matches describe the frame offsets.
 - retrieval_windows.jsonl records selected windows in seconds. Full coverage requires every reference interval to be contained in the union of selected windows. Overlap requires a positive duration of overlap with each reference.
 - timestamp_replay.jsonl records the original estimate (baseline), nearest subtitle cue, OCR-based estimate and the complete refinement (full). Use corrected references for the 160 retained events.
+
+## Paired replication and timestamp scoring
+
+- The Gemini 3.8 Flash replication uses the same 240 question IDs, window selections, frame samples and subtitle excerpts as Trace-SFT. It uses one final answer per input, temperature zero and a 2,048-token generation limit. We retried requests that failed or returned incomplete responses. GPT-6 Astra saw the question, reference and response without the condition label. The 512-token limit applies to subtitle selection using the original tokenizer. The two answerers tokenize the same inputs differently.
+- The original 19 systems retain their archived responses. The timestamp parser in code/timestamp.py accepts an explicit position or the start of a single interval. Conflicting times without a clear answer and non-temporal quantities do not count as valid predictions. Missing predictions count as misses. The primary tolerance is ten seconds inclusive.
+- The separate timestamp retest uses a cue-localization instruction and a numeric JSON field. We retained the original question IDs and anchor sets, with eight sampled frames and the same subtitle sample per recording. The GPT-6.1 Sol and GPT-6.1 Terra retests are separate from the leaderboard. The GPT-5.6 Terra leaderboard entry uses only its own original responses.
+- evaluation/timestamp_prompts.jsonl and evaluation/timestamp_retest.jsonl contain the retest inputs and predictions. evaluation/timestamp_results.csv reports the denominator, valid outputs and hits for each scope. The reviewed set uses the reviewed anchors.
+- evaluation/gemini_paired_evidence.jsonl and evaluation/gemini_paired_results.json contain item-level results and bootstrap estimates. Intervals use 10,000 cluster draws with replacement.
