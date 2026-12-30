@@ -45,7 +45,9 @@ To fit the question-only router, install scikit-learn and run python code/questi
 
 ## Replication
 
-Gemini 3.8 Flash answered 134 of 240 questions correctly with retrieved passages (55.83%) and 171 with supplied evidence (71.25%). The data card describes the two evidence conditions and the separate timestamp retest.
+GPT Terra uses GPT-5.6 Terra for text questions and GPT-6.1 Terra for timestamp questions with explicit cue-localization instructions.
+
+Gemini 3.8 Flash answered 134 of 240 questions correctly with retrieved passages (55.83%) and 171 with supplied evidence (71.25%). The data card describes the two evidence conditions and the timestamp protocol.
 
 ## Terms
 
