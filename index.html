@@ -30,8 +30,8 @@
    <p>A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos</p>
    <div class="actions">
     
-    <a class="btn primary" href="https://github.com/00Astra00/LectureTraceBench#dataset"><i data-icon="Database"></i>Dataset</a>
-    <a class="btn" href="https://github.com/00Astra00/LectureTraceBench#code"><i data-icon="Code2"></i>Code</a>
+    <a class="btn primary" href="https://anonymous.4open.science/r/LectureTraceBench-801C/"><i data-icon="Database"></i>Dataset</a>
+    <a class="btn" href="https://anonymous.4open.science/r/LectureTraceBench-801C/"><i data-icon="Code2"></i>Code</a>
     <a class="btn" href="#leaderboard"><i data-icon="Trophy"></i>Leaderboard</a>
    </div>
   </div>
@@ -80,7 +80,7 @@
   <div class="wrap">
    <h2>Inside the dataset</h2>
    <a href="assets/construction.jpg" target="_blank" rel="noopener" aria-label="View benchmark construction at full resolution" style="display:block;margin:2rem auto"><img style="display:block;width:100%;height:auto" loading="lazy" src="assets/construction.jpg" alt="Lecture selection, evidence extraction, question generation and paired review for the four tasks"></a>
-   <p class="lead">A student can ask about a single line on a board, a step in a proof, a connection across a lecture, or the moment an event begins. Every question links to one or two 30-second passages.</p>
+   <p class="lead wide-justified">A student can ask about a single line on a board, a step in a proof, a connection across a lecture, or the moment an event begins. Every question links to one or two 30-second passages.</p>
    <div class="datasetGrid">
     <div><h3>Course-level splits</h3>
     <p>Each course belongs to one split. The test set contains 320 recordings from 40 courses, with eight lectures per course.</p>
@@ -106,8 +106,7 @@
  </section>
  <section id="leaderboard" class="block wrap">
   <div class="titlebar"><h2>Leaderboard</h2><button class="btn compact" id="csv"><i data-icon="Download"></i>Export CSV</button></div>
-  <p class="note">GPT Terra uses GPT-5.6 Terra for text questions and GPT-6.1 Terra for timestamp questions with explicit cue-localization instructions.</p>
-  <p class="lead">Accuracy by system and task. Select a grading rule, then sort any column to compare models on the same questions.</p>
+  <p class="lead wide-justified">Accuracy by system and task. Select a grading rule, then sort any column to compare models on the same questions.</p>
   <div class="filterbar">
     <div class="segments" aria-label="Evaluation set" role="group"><button data-scope="full" aria-pressed="false">Full test <small>3,491</small></button><button data-scope="reviewed" aria-pressed="true">Reviewed <small>2,476</small></button></div>
     <label class="select"><i data-icon="ListFilter"></i><select id="group" aria-label="Model category"><option value="">All systems</option><option>Closed-source</option><option>Open-source</option><option>Tools &amp; retrieval</option></select><i data-icon="ChevronDown"></i></label>
@@ -119,14 +118,27 @@
  <section id="analysis" class="block tint">
   <div class="wrap">
    <h2>Evidence quality and answer accuracy</h2>
-   <p class="lead">On the same 240 questions, Trace-SFT answered 42.08% correctly with retrieved passages and 57.92% with passages covering the reviewed evidence. Gemini 3.8 Flash answered 134 of 240 questions correctly with retrieved passages (55.83%) and 171 with supplied evidence (71.25%). Each condition used three 30-second windows, 30 frames and up to 512 subtitle tokens.</p>
+   <p class="lead wide-justified">On the same 240 questions, Trace-SFT answered 42.08% correctly with retrieved passages and 57.92% with passages covering the reviewed evidence. Gemini 3.8 Flash answered 134 of 240 questions correctly with retrieved passages (55.83%) and 171 with supplied evidence (71.25%). Each condition used three 30-second windows, 30 frames and up to 512 subtitle tokens.</p>
    <div class="study">
     <article><h3>Paired evidence experiment</h3><p>Trace-SFT correct answers out of 80 per task, graded by GPT-6 Astra.</p><div id="pairs"></div><div class="legend"><span>Retrieved passages</span><span>Reviewed passages</span></div></article>
     <article><h3>Human comparison</h3><p>Two people answered each question per condition. GPT-6 Astra graded the text answers.</p><label class="select"><select id="people" aria-label="Human comparison sample"><option value="reviewed">Reviewed · 210 questions</option><option value="all">Original · 300 questions</option><option value="text">Reviewed text · 143 questions</option></select></label><div id="human"></div></article>
    </div>
-  </div>
+  <article style="margin-top:2rem"><h3>Evidence and modality controls</h3>
+<p>Each model answered the same 240 questions under five conditions. The last three rows for each model use the same windows covering the reviewed evidence.</p>
+<div class="board" tabindex="0" role="region" aria-label="Evidence and modality controls"><table><thead><tr><th>Model</th><th>Input</th><th>Detail / 80</th><th>Reasoning / 80</th><th>Cross-segment / 80</th><th>All / 240</th></tr></thead><tbody><tr><td>Trace-SFT</td><th scope="row">Question only</th><td>10</td><td>36</td><td>10</td><td>56</td></tr>
+<tr><td>Trace-SFT</td><th scope="row">Random windows</th><td>19</td><td>31</td><td>7</td><td>57</td></tr>
+<tr><td>Trace-SFT</td><th scope="row">Subtitles only</th><td>17</td><td>45</td><td>32</td><td>94</td></tr>
+<tr><td>Trace-SFT</td><th scope="row">Frames only</th><td>55</td><td>39</td><td>21</td><td>115</td></tr>
+<tr><td>Trace-SFT</td><th scope="row">Frames + subtitles</th><td>57</td><td>47</td><td>35</td><td>139</td></tr>
+<tr><td>Gemini 3.8 Flash</td><th scope="row">Question only</th><td>19</td><td>46</td><td>17</td><td>82</td></tr>
+<tr><td>Gemini 3.8 Flash</td><th scope="row">Random windows</th><td>34</td><td>46</td><td>20</td><td>100</td></tr>
+<tr><td>Gemini 3.8 Flash</td><th scope="row">Subtitles only</th><td>33</td><td>53</td><td>42</td><td>128</td></tr>
+<tr><td>Gemini 3.8 Flash</td><th scope="row">Frames only</th><td>68</td><td>54</td><td>29</td><td>151</td></tr>
+<tr><td>Gemini 3.8 Flash</td><th scope="row">Frames + subtitles</th><td>63</td><td>62</td><td>46</td><td>171</td></tr>
+</tbody></table></div><p>Random windows come from the same lecture, at least 30 seconds from each annotated interval.</p></article>
+</div>
  </section>
- <section class="wrap end"><div><h2>Citation &amp; access</h2><p>Find the dataset, code and evaluation files on <a href="https://github.com/00Astra00/LectureTraceBench">GitHub</a>.</p><div class="linkrow" id="sampleButtons"><button class="btn compact" data-open="data">Download sample</button><button class="btn compact" data-open="code">Scoring example</button></div></div><button class="btn" data-open="cite"><i data-icon="Quote"></i>View BibTeX</button></section>
+ <section class="wrap end"><div><h2>Citation &amp; access</h2><p>Find the dataset, code and evaluation files on <a href="https://anonymous.4open.science/r/LectureTraceBench-801C/">Anonymous GitHub</a>.</p><div class="linkrow" id="sampleButtons"><button class="btn compact" data-open="data">Download sample</button><button class="btn compact" data-open="code">Scoring example</button></div></div><button class="btn" data-open="cite"><i data-icon="Quote"></i>View BibTeX</button></section>
 </main>
 <footer><div class="wrap row"><a class="brand" href="#overview"><img src="mark.svg" alt="" width="28" height="28">LectureTraceBench</a><button class="textBtn" data-open="sources">Sources &amp; licensing</button></div></footer>
 <dialog aria-labelledby="modalTitle"><div class="dialogTop"><h2 id="modalTitle"></h2><button id="close" class="square" aria-label="Close dialog"><i data-icon="X"></i></button></div><div id="modal"></div></dialog>

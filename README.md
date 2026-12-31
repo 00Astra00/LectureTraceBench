@@ -2,7 +2,7 @@
 
 LectureTraceBench: A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos
 
-[Interactive website](https://00astra00.github.io/LectureTraceBench/) · [Data card](DATA_CARD.md)
+[Anonymous repository](https://anonymous.4open.science/r/LectureTraceBench-801C/) · [Data card](DATA_CARD.md)
 
 ![LectureTraceBench dataset composition](assets/composition.jpg)
 
@@ -42,12 +42,6 @@ python code/score.py --scope human
 The reviewed results use the same predictions with the reviewed references. For Trace-SFT in the paired experiment, the score should be 101 of 240 with retrieved passages and 139 of 240 when the inputs cover the reference evidence. The difference is 38 additional correct answers.
 
 To fit the question-only router, install scikit-learn and run python code/question_router.py. For new inference, see code/METHODS.md inside the archive for required external models, media readers and indexes. The package includes no model weights, private clients or API credentials.
-
-## Replication
-
-GPT Terra uses GPT-5.6 Terra for text questions and GPT-6.1 Terra for timestamp questions with explicit cue-localization instructions.
-
-Gemini 3.8 Flash answered 134 of 240 questions correctly with retrieved passages (55.83%) and 171 with supplied evidence (71.25%). The data card describes the two evidence conditions and the timestamp protocol.
 
 ## Terms
 

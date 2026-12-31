@@ -206,7 +206,7 @@ renderPeople();
 const bib=`@unpublished{lecturetracebench,
   author = {Anonymous},
   title  = {{LectureTraceBench}: A Bilingual Benchmark for Evidence-Driven Question Answering on Long Lecture Videos},
-  url    = {https://github.com/00Astra00/LectureTraceBench},
+  url    = {https://anonymous.4open.science/r/LectureTraceBench-801C/},
   note   = {Manuscript}
 }`;
 function sample(c){

@@ -258,3 +258,4 @@ dialog.wide{width:min(1050px,95%);padding:18px}
 
 
 .diagnostics>.fine{color:var(--sub);font-size:17px;margin-top:24px;line-height:1.6}.end a{color:#17699a;text-decoration:underline}.hero p{max-width:850px}
+.lead.wide-justified{width:100%;max-width:none;text-align:justify;text-align-last:left}
